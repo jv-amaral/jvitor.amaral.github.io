@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="João Vitor Amaral – Computer Engineering Student at USP. Algorithms, Systems, and Performance."
+    />
+    <meta
+      name="keywords"
+      content="computer engineering, algorithms, data structures, C, systems programming, USP"
+    />
+    <title>João Vitor Amaral Santos – Computer Engineering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #080c10;
+        --bg2: #0d1218;
+        --bg3: #111820;
+        --line: rgba(255, 255, 255, 0.07);
+        --text: #e8edf2;
+        --muted: #6b7a8d;
+        --accent: #3b8cff;
+        --accent2: #00d4aa;
+        --accent-dim: rgba(59, 140, 255, 0.12);
+        --tag-bg: rgba(59, 140, 255, 0.1);
+        --tag-border: rgba(59, 140, 255, 0.25);
+        --card: #0f161e;
+        --card-border: rgba(255, 255, 255, 0.06);
+        --radius: 12px;
+        --font-mono: "DM Mono", monospace;
+        --font-display: "Syne", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* SCROLLBAR */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 5vw;
+        height: 64px;
+        background: rgba(8, 12, 16, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-logo {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--accent);
+        letter-spacing: 0.08em;
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--muted);
+        text-decoration: none;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      /* ── SECTIONS ── */
+      section {
+        padding: 100px 5vw;
+      }
+      .section-inner {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .section-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--accent);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .section-label::before {
+        content: "";
+        display: block;
+        width: 32px;
+        height: 1px;
+        background: var(--accent);
+      }
+      h2 {
+        font-family: var(--font-display);
+        font-size: clamp(28px, 4vw, 38px);
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 48px;
+        line-height: 1.15;
+      }
+
+      /* ── HERO ── */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 120px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-grid-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: radial-gradient(
+          ellipse 80% 60% at 50% 50%,
+          black 0%,
+          transparent 80%
+        );
+      }
+      .hero-glow {
+        position: absolute;
+        top: 20%;
+        left: 30%;
+        width: 600px;
+        height: 400px;
+        background: radial-gradient(
+          ellipse,
+          rgba(59, 140, 255, 0.08) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 960px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .hero-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent2);
+        background: rgba(0, 212, 170, 0.08);
+        border: 1px solid rgba(0, 212, 170, 0.2);
+        border-radius: 100px;
+        padding: 6px 14px;
+        margin-bottom: 32px;
+      }
+      .hero-status-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--accent2);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+      .hero-name {
+        font-family: var(--font-display);
+        font-size: clamp(44px, 7vw, 80px);
+        font-weight: 800;
+        color: var(--text);
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+      .hero-name span {
+        color: var(--accent);
+      }
+      .hero-title {
+        font-family: var(--font-mono);
+        font-size: clamp(13px, 1.5vw, 15px);
+        color: var(--muted);
+        margin-bottom: 24px;
+        letter-spacing: 0.02em;
+      }
+      .hero-desc {
+        font-size: 17px;
+        color: #8fa3b8;
+        max-width: 520px;
+        margin-bottom: 40px;
+        line-height: 1.7;
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        background: var(--accent);
+        color: #fff;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 8px;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+      .btn-primary:hover {
+        background: #5aa3ff;
+        transform: translateY(-1px);
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        background: transparent;
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 8px;
+        border: 1px solid var(--card-border);
+        transition:
+          border-color 0.2s,
+          transform 0.15s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+      .hero-scroll {
+        position: absolute;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+      .hero-scroll-line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, var(--accent), transparent);
+        animation: scrollDrop 1.5s ease-in-out infinite;
+      }
+      @keyframes scrollDrop {
+        0% {
+          opacity: 0;
+          transform: scaleY(0);
+          transform-origin: top;
+        }
+        50% {
+          opacity: 1;
+          transform: scaleY(1);
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* ── CORE FOCUS ── */
+      #focus {
+        background: var(--bg2);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .focus-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin-top: 0;
+      }
+      .focus-card {
+        background: var(--bg2);
+        padding: 32px;
+        transition: background 0.2s;
+      }
+      .focus-card:hover {
+        background: var(--bg3);
+      }
+      .focus-icon {
+        font-size: 24px;
+        margin-bottom: 14px;
+      }
+      .focus-card h3 {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--text);
+      }
+      .focus-card ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .focus-card ul li {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--muted);
+        padding-left: 12px;
+        position: relative;
+      }
+      .focus-card ul li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+      }
+
+      /* ── HOW I THINK ── */
+      #think {
+        background: var(--bg);
+      }
+      .think-block {
+        border-left: 2px solid var(--accent);
+        padding: 28px 32px;
+        background: var(--accent-dim);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        font-size: 18px;
+        color: #c8d8e8;
+        font-style: italic;
+        line-height: 1.7;
+        max-width: 680px;
+        margin-bottom: 40px;
+      }
+      .think-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .think-pill {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent);
+        background: var(--tag-bg);
+        border: 1px solid var(--tag-border);
+        border-radius: 6px;
+        padding: 6px 14px;
+      }
+
+      /* ── PROJECTS ── */
+      #projects {
+        background: var(--bg2);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .project-card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+        padding: 28px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+        display: flex;
+        flex-direction: column;
+      }
+      .project-card:hover {
+        border-color: rgba(59, 140, 255, 0.3);
+        transform: translateY(-3px);
+      }
+      .project-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+      .project-name {
+        font-family: var(--font-display);
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .project-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 13px;
+        transition: color 0.2s;
+        flex-shrink: 0;
+      }
+      .project-link:hover {
+        color: var(--accent);
+      }
+      .project-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex: 1;
+      }
+      .project-meta-row {
+        display: flex;
+        gap: 8px;
+      }
+      .project-meta-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--accent);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        min-width: 80px;
+        padding-top: 1px;
+      }
+      .project-meta-val {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .project-complexity {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent2);
+        background: rgba(0, 212, 170, 0.08);
+        border: 1px solid rgba(0, 212, 170, 0.15);
+        border-radius: 4px;
+        padding: 4px 10px;
+        display: inline-block;
+        width: fit-content;
+        margin-top: 4px;
+      }
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 16px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      .tag {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 4px;
+        padding: 3px 8px;
+      }
+
+      /* ── SKILLS ── */
+      #skills {
+        background: var(--bg);
+      }
+      .skills-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+      @media (max-width: 700px) {
+        .skills-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .skills-col h3 {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 20px;
+      }
+      .skill-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .skill-name {
+        font-size: 14px;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .skill-level {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 4px;
+      }
+      .level-strong {
+        color: var(--accent);
+        background: var(--tag-bg);
+        border: 1px solid var(--tag-border);
+      }
+      .level-mid {
+        color: #a07cf8;
+        background: rgba(160, 124, 248, 0.1);
+        border: 1px solid rgba(160, 124, 248, 0.2);
+      }
+      .level-learning {
+        color: var(--accent2);
+        background: rgba(0, 212, 170, 0.08);
+        border: 1px solid rgba(0, 212, 170, 0.15);
+      }
+
+      /* ── ACADEMICS ── */
+      #academics {
+        background: var(--bg2);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .academics-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+      @media (max-width: 700px) {
+        .academics-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .academic-card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+        padding: 28px;
+      }
+      .academic-card h3 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .academic-card .institution {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent);
+        margin-bottom: 4px;
+      }
+      .academic-card .period {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .course-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .course-tag {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 4px 10px;
+      }
+      .highlight-course {
+        color: var(--accent);
+        background: var(--tag-bg);
+        border-color: var(--tag-border);
+      }
+      .disciplines-col h3 {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+      }
+      .discipline-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+        color: var(--text);
+      }
+      .discipline-item::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        background: var(--bg);
+      }
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: start;
+      }
+      @media (max-width: 700px) {
+        .contact-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .contact-intro {
+        font-size: 17px;
+        color: #8fa3b8;
+        line-height: 1.7;
+        margin-bottom: 32px;
+        max-width: 420px;
+      }
+      .contact-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .contact-link {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+        color: var(--text);
+        padding: 14px 18px;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+        transition:
+          border-color 0.2s,
+          transform 0.15s;
+        font-size: 14px;
+      }
+      .contact-link:hover {
+        border-color: var(--accent);
+        transform: translateX(4px);
+        color: var(--accent);
+      }
+      .contact-link-icon {
+        width: 32px;
+        height: 32px;
+        background: var(--accent-dim);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .contact-form input,
+      .contact-form textarea {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 8px;
+        padding: 12px 16px;
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+        resize: vertical;
+      }
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        border-color: var(--accent);
+      }
+      .contact-form textarea {
+        min-height: 120px;
+      }
+      .contact-form input::placeholder,
+      .contact-form textarea::placeholder {
+        color: var(--muted);
+      }
+      .form-send {
+        padding: 12px 24px;
+        background: var(--accent);
+        color: #fff;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s;
+        align-self: flex-start;
+      }
+      .form-send:hover {
+        background: #5aa3ff;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 5vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      /* ── MOBILE NAV ── */
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text);
+        font-size: 20px;
+      }
+      @media (max-width: 640px) {
+        .nav-links {
+          display: none;
+          position: fixed;
+          top: 64px;
+          left: 0;
+          right: 0;
+          background: var(--bg2);
+          flex-direction: column;
+          padding: 20px;
+          gap: 16px;
+          border-bottom: 1px solid var(--line);
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .nav-toggle {
+          display: block;
+        }
+      }
+
+      /* ── ANIMATIONS ── */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="#hero" class="nav-logo">JV.init()</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#focus">Focus</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#academics">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button
+        class="nav-toggle"
+        onclick="document.getElementById('navLinks').classList.toggle('open')"
+      >
+        ☰
+      </button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-inner">
+        <div class="hero-status">
+          <span class="hero-status-dot"></span>
+          Currently studying @ USP EESC/ICMC
+        </div>
+        <h1 class="hero-name">João Vitor<br /><span>Amaral.</span></h1>
+        <p class="hero-title">
+          Computer Engineering Student &nbsp;·&nbsp; Algorithms &nbsp;·&nbsp;
+          Systems &amp; Low-Level &nbsp;·&nbsp; Digital Design
+        </p>
+        <p class="hero-desc">
+          Building efficient systems through strong fundamentals in data
+          structures and computational thinking. Focused on what matters:
+          correctness, complexity, and clarity of design.
+        </p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn-primary">↓ View Projects</a>
+          <a href="#" class="btn-secondary">↓ Resume PDF</a>
+          <a href="#contact" class="btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        scroll
+      </div>
+    </section>
+
+    <!-- CORE FOCUS -->
+    <section id="focus">
+      <div class="section-inner">
+        <span class="section-label fade-in">Core Technical Interests</span>
+        <h2 class="fade-in">What I focus on</h2>
+        <div class="focus-grid fade-in">
+          <div class="focus-card">
+            <div class="focus-icon">🧠</div>
+            <h3>Algorithms &amp; Data Structures</h3>
+            <ul>
+              <li>Complexity Analysis (Big-O)</li>
+              <li>Recursion &amp; Dynamic Programming</li>
+              <li>Dynamic Memory Management</li>
+              <li>Search &amp; Sort Optimization</li>
+            </ul>
+          </div>
+          <div class="focus-card">
+            <div class="focus-icon">⚙️</div>
+            <h3>Systems &amp; Low-Level Programming</h3>
+            <ul>
+              <li>C Programming &amp; Pointers</li>
+              <li>Memory Layout &amp; Allocation</li>
+              <li>File I/O &amp; Data Parsing</li>
+              <li>Performance Analysis</li>
+            </ul>
+          </div>
+          <div class="focus-card">
+            <div class="focus-icon">🔌</div>
+            <h3>Digital Systems</h3>
+            <ul>
+              <li>Boolean Algebra &amp; Logic Design</li>
+              <li>Verilog / HDL</li>
+              <li>Combinational Circuits</li>
+              <li>Simulation &amp; Verification</li>
+            </ul>
+          </div>
+          <div class="focus-card">
+            <div class="focus-icon">📐</div>
+            <h3>Mathematical Foundations</h3>
+            <ul>
+              <li>Calculus &amp; Limits</li>
+              <li>Discrete Mathematics</li>
+              <li>Linear Algebra</li>
+              <li>Formal Logic</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW I THINK -->
+    <section id="think">
+      <div class="section-inner">
+        <span class="section-label fade-in">Approach</span>
+        <h2 class="fade-in">How I think</h2>
+        <div class="think-block fade-in">
+          I approach problems by first modeling constraints, identifying
+          complexity bottlenecks, and designing solutions that balance
+          readability and performance. I prefer to understand why a solution
+          works before claiming it does.
+        </div>
+        <div class="think-pills fade-in">
+          <span class="think-pill">Model constraints first</span>
+          <span class="think-pill">Identify complexity bottlenecks</span>
+          <span class="think-pill">Favor clarity over cleverness</span>
+          <span class="think-pill">Question assumptions</span>
+          <span class="think-pill">Reason from fundamentals</span>
+          <span class="think-pill">Measure before optimizing</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-inner">
+        <span class="section-label fade-in">Selected Projects</span>
+        <h2 class="fade-in">Work that demonstrates depth</h2>
+        <div class="projects-grid fade-in">
+          <div class="project-card">
+            <div class="project-header">
+              <span class="project-name">CSV Reader &amp; Manipulator</span>
+              <a href="#" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-meta">
+              <div class="project-meta-row">
+                <span class="project-meta-label">Problem</span>
+                <span class="project-meta-val"
+                  >Parse, filter, and transform structured CSV datasets entirely
+                  in C with no external libraries.</span
+                >
+              </div>
+              <div class="project-meta-row">
+                <span class="project-meta-label">Approach</span>
+                <span class="project-meta-val"
+                  >Custom tokenizer with dynamic buffer allocation; multi-pass
+                  algorithm for column operations.</span
+                >
+              </div>
+              <div class="project-meta-row">
+                <span class="project-meta-label">Trade-off</span>
+                <span class="project-meta-val"
+                  >Prioritized memory efficiency over parsing speed by avoiding
+                  full-file preload.</span
+                >
+              </div>
+              <span class="project-complexity"
+                >Time: O(n·m) &nbsp;|&nbsp; Space: O(n)</span
+              >
+            </div>
+            <div class="project-tags">
+              <span class="tag">C</span>
+              <span class="tag">Dynamic Memory</span>
+              <span class="tag">File I/O</span>
+              <span class="tag">String Parsing</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-header">
+              <span class="project-name">3D Point Cloud Filter</span>
+              <a href="#" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-meta">
+              <div class="project-meta-row">
+                <span class="project-meta-label">Problem</span>
+                <span class="project-meta-val"
+                  >Remove noise and outliers from large 3D point cloud datasets
+                  captured by sensors.</span
+                >
+              </div>
+              <div class="project-meta-row">
+                <span class="project-meta-label">Approach</span>
+                <span class="project-meta-val"
+                  >Statistical neighbor analysis; k-nearest distance
+                  thresholding for anomaly detection.</span
+                >
+              </div>
+              <div class="project-meta-row">
+                <span class="project-meta-label">Trade-off</span>
+                <span class="project-meta-val"
+                  >Tunable aggressiveness parameter exposes precision vs. recall
+                  trade-off to the caller.</span
+                >
+              </div>
+              <span class="project-complexity"
+                >Time: O(n log n) &nbsp;|&nbsp; KD-tree indexed</span
+              >
+            </div>
+            <div class="project-tags">
+              <span class="tag">C</span>
+              <span class="tag">Spatial Indexing</span>
+              <span class="tag">Statistical Analysis</span>
+              <span class="tag">Geometry</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-header">
+              <span class="project-name">Data Structures Library</span>
+              <a href="#" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-meta">
+              <div class="project-meta-row">
+                <span class="project-meta-label">Problem</span>
+                <span class="project-meta-val"
+                  >Implement canonical structures from scratch to understand
+                  internal memory layout and guarantees.</span
+                >
+              </div>
+              <div class="project-meta-row">
+                <span class="project-meta-label">Includes</span>
+                <span class="project-meta-val"
+                  >Linked list, stack, queue, BST, and hash table — all with
+                  complexity annotations in comments.</span
+                >
+              </div>
+              <div class="project-meta-row">
+                <span class="project-meta-label">Key insight</span>
+                <span class="project-meta-val"
+                  >Hash table amortized O(1) operations require careful load
+                  factor and rehashing strategy.</span
+                >
+              </div>
+            </div>
+            <div class="project-tags">
+              <span class="tag">C</span>
+              <span class="tag">Data Structures</span>
+              <span class="tag">Pointers</span>
+              <span class="tag">Memory Allocation</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-header">
+              <span class="project-name">2-Bit Comparator (Verilog)</span>
+              <a href="#" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-meta">
+              <div class="project-meta-row">
+                <span class="project-meta-label">Problem</span>
+                <span class="project-meta-val"
+                  >Design and verify a combinational circuit comparing two 2-bit
+                  unsigned integers.</span
+                >
+              </div>
+              <div class="project-meta-row">
+                <span class="project-meta-label">Approach</span>
+                <span class="project-meta-val"
+                  >Boolean algebra minimization; full truth table verification
+                  using SimulIDE simulation.</span
+                >
+              </div>
+              <div class="project-meta-row">
+                <span class="project-meta-label">Output</span>
+                <span class="project-meta-val"
+                  >Three signals: A&gt;B, A=B, A&lt;B — verified across all 16
+                  input combinations.</span
+                >
+              </div>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Verilog</span>
+              <span class="tag">Digital Logic</span>
+              <span class="tag">SimulIDE</span>
+              <span class="tag">Boolean Algebra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-inner">
+        <span class="section-label fade-in">Technical Skills</span>
+        <h2 class="fade-in">Tools &amp; technologies</h2>
+        <div class="skills-layout fade-in">
+          <div class="skills-col">
+            <h3>Languages</h3>
+            <div class="skill-row">
+              <span class="skill-name">C</span>
+              <span class="skill-level level-strong">Strong</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">C++</span>
+              <span class="skill-level level-mid">Intermediate</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">Python</span>
+              <span class="skill-level level-mid">Intermediate</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">Verilog</span>
+              <span class="skill-level level-mid">Intermediate</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">Bash / Shell</span>
+              <span class="skill-level level-mid">Intermediate</span>
+            </div>
+            <h3 style="margin-top: 32px">Concepts</h3>
+            <div class="skill-row">
+              <span class="skill-name">Data Structures</span>
+              <span class="skill-level level-strong">Strong</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">Algorithm Analysis</span>
+              <span class="skill-level level-strong">Strong</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">Memory Management</span>
+              <span class="skill-level level-strong">Strong</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">Digital Logic</span>
+              <span class="skill-level level-mid">Intermediate</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">System Design</span>
+              <span class="skill-level level-learning">Learning</span>
+            </div>
+          </div>
+          <div class="skills-col">
+            <h3>Tools &amp; Environment</h3>
+            <div class="skill-row">
+              <span class="skill-name">Linux (Ubuntu)</span>
+              <span class="skill-level level-strong">Strong</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">Git &amp; GitHub</span>
+              <span class="skill-level level-mid">Intermediate</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">VS Code</span>
+              <span class="skill-level level-strong">Strong</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">SimulIDE</span>
+              <span class="skill-level level-mid">Intermediate</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">MATLAB</span>
+              <span class="skill-level level-learning">Learning</span>
+            </div>
+            <h3 style="margin-top: 32px">Languages</h3>
+            <div class="skill-row">
+              <span class="skill-name">🇧🇷 Portuguese</span>
+              <span class="skill-level level-strong">Native</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">🇺🇸 English</span>
+              <span class="skill-level level-strong">Advanced</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">🇫🇷 French</span>
+              <span class="skill-level level-learning">Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMICS -->
+    <section id="academics">
+      <div class="section-inner">
+        <span class="section-label fade-in">Formation</span>
+        <h2 class="fade-in">Academic Foundation</h2>
+        <div class="academics-layout fade-in">
+          <div>
+            <div class="academic-card" style="margin-bottom: 16px">
+              <h3>Computer Engineering</h3>
+              <p class="institution">Universidade de São Paulo — EESC / ICMC</p>
+              <p class="period">
+                2025 – Exp. 2029 &nbsp;·&nbsp; São Carlos, SP
+              </p>
+              <div class="course-tags">
+                <span class="course-tag highlight-course">Data Structures</span>
+                <span class="course-tag highlight-course"
+                  >Algorithm Analysis</span
+                >
+                <span class="course-tag highlight-course">Digital Systems</span>
+                <span class="course-tag">Calculus I &amp; II</span>
+                <span class="course-tag">Linear Algebra</span>
+                <span class="course-tag">Physics I &amp; II</span>
+                <span class="course-tag">Discrete Mathematics</span>
+                <span class="course-tag">Computer Architecture</span>
+                <span class="course-tag">OOP</span>
+              </div>
+            </div>
+            <div class="academic-card">
+              <h3>Currently Studying</h3>
+              <p class="institution" style="margin-bottom: 12px">
+                Active topics beyond coursework
+              </p>
+              <div class="course-tags">
+                <span class="course-tag highlight-course"
+                  >Advanced Algorithms</span
+                >
+                <span class="course-tag highlight-course"
+                  >System Design Fundamentals</span
+                >
+                <span class="course-tag">Graph Theory</span>
+                <span class="course-tag">Operating Systems</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="disciplines-col">
+              <h3>Strong Emphasis On</h3>
+              <div class="discipline-item">
+                Mathematical foundation &amp; formal reasoning
+              </div>
+              <div class="discipline-item">Low-level programming in C</div>
+              <div class="discipline-item">
+                Complexity analysis &amp; algorithmic thinking
+              </div>
+              <div class="discipline-item">
+                Digital logic &amp; hardware description
+              </div>
+              <div class="discipline-item">
+                Structured problem decomposition
+              </div>
+              <div class="discipline-item">
+                Clean, documented, testable code
+              </div>
+              <div class="discipline-item">
+                Linux-native development environment
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-inner">
+        <span class="section-label fade-in">Contact</span>
+        <h2 class="fade-in">Let's talk</h2>
+        <div class="contact-layout fade-in">
+          <div>
+            <p class="contact-intro">
+              Open to internships, research collaborations, and technically
+              challenging projects. I respond to every message.
+            </p>
+            <div class="contact-links">
+              <a href="mailto:jvitor.amaralsantos@usp.br" class="contact-link">
+                <div class="contact-link-icon">✉</div>
+                jvitor.amaralsantos@usp.br
+              </a>
+              <a
+                href="https://linkedin.com/in/jvitor-amaral"
+                target="_blank"
+                class="contact-link"
+              >
+                <div class="contact-link-icon">in</div>
+                linkedin.com/in/jvitor-amaral
+              </a>
+              <a
+                href="https://github.com/jv-amaral"
+                target="_blank"
+                class="contact-link"
+              >
+                <div class="contact-link-icon">&lt;/&gt;</div>
+                github.com/jv-amaral
+              </a>
+            </div>
+          </div>
+          <div>
+            <div class="contact-form">
+              <input type="text" placeholder="Your name" />
+              <input type="email" placeholder="Your email" />
+              <textarea placeholder="Your message..."></textarea>
+              <button
+                class="form-send"
+                onclick="alert('Send configured after deploy!')"
+              >
+                Send Message →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>João Vitor Amaral &nbsp;·&nbsp; Computer Engineering @ USP</span>
+      <span
+        >Built with HTML · CSS · JS &nbsp;·&nbsp;
+        <a
+          href="https://pages.github.com"
+          style="color: var(--accent); text-decoration: none"
+          >Deploy on GitHub Pages</a
+        ></span
+      >
+    </footer>
+
+    <script>
+      // Intersection Observer for fade-in animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".fade-in")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
